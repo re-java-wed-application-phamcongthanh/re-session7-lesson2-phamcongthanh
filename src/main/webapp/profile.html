@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Cập nhật Hồ sơ (HTML thuần)</title>
+</head>
+<body>
+    <h2>Cập nhật thông tin Nhà hàng</h2>
+    
+    <form action="/profile/update" method="POST">
+        <!-- Đảm bảo thuộc tính 'name' KHỚP TUYỆT ĐỐI với tên biến trong POJO (RestaurantProfile) -->
+        <div>
+            <label>Tên cửa hàng:</label>
+            <input type="text" name="name" value="Tên hiện tại..." />
+        </div>
+        
+        <div>
+            <label>Số điện thoại:</label>
+            <input type="text" name="phone" value="Số điện thoại hiện tại..." />
+        </div>
+        
+        <div>
+            <label>Trạng thái Mở/Đóng cửa:</label>
+            <!-- Đặt value="true" cho checkbox. Khi tích, giá trị gửi đi sẽ là true -->
+            <input type="checkbox" name="active" value="true" />
+            
+            <!-- TRICK CỦA SPRING: Thẻ hidden để xử lý trường hợp người dùng KHÔNG tích ô checkbox -->
+            <input type="hidden" name="_active" value="on" />
+        </div>
+        
+        <div>
+            <button type="submit">Cập nhật hồ sơ</button>
+        </div>
+    </form>
+</body>
+</html>

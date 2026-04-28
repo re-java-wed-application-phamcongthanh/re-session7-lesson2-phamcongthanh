@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cập nhật Hồ sơ (Thymeleaf)</title>
+</head>
+<body>
+    <h2>Cập nhật thông tin Nhà hàng (Chuẩn Thymeleaf)</h2>
+    
+    <!-- Form gắn với đối tượng 'restaurantProfile' được Model đẩy sang từ Controller -->
+    <form action="/profile/update" method="POST" th:object="${restaurantProfile}">
+        
+        <div>
+            <label>Tên cửa hàng:</label>
+            <!-- th:field sẽ tự động mapping giá trị lấy lên (GET) và tên thuộc tính truyền về (POST) -->
+            <input type="text" th:field="*{name}" />
+        </div>
+        
+        <div>
+            <label>Số điện thoại:</label>
+            <input type="text" th:field="*{phone}" />
+        </div>
+        
+        <div>
+            <label>Trạng thái Mở/Đóng cửa:</label>
+            <!-- th:field tự động render ra checked (nếu value = true) 
+                 và tự động sinh ra thẻ hidden _active để tránh lỗi null boolean -->
+            <input type="checkbox" th:field="*{active}" />
+        </div>
+        
+        <div>
+            <button type="submit">Cập nhật hồ sơ</button>
+        </div>
+    </form>
+</body>
+</html>
